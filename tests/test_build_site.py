@@ -33,6 +33,19 @@ class DiscoverSponsorsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must be a hostname"):
                 discover_sponsors(root / "sponsors")
 
+    def test_discovers_avif_logo(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            tier_dir = root / "sponsors" / "Silver"
+            tier_dir.mkdir(parents=True)
+            (tier_dir / "SUNLU--www.sunlu.com.avif").write_bytes(b"avif")
+
+            sponsors = discover_sponsors(root / "sponsors")
+
+        sunlu = next(sponsor for sponsor in sponsors if sponsor["name"] == "SUNLU")
+        self.assertEqual(sunlu["logo"], "/sponsors/Silver/SUNLU--www.sunlu.com.avif")
+        self.assertEqual(sunlu["website"], "https://www.sunlu.com")
+
     def test_builds_a_static_preview_without_liquid_front_matter(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)

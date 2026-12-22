@@ -2,7 +2,7 @@
 ---
 [
 {% assign comma = false %}
-{% assign supported_extensions = ".jpg,.jpeg,.png,.svg,.webp" | split: "," %}
+{% assign supported_extensions = ".avif,.jpg,.jpeg,.png,.svg,.webp" | split: "," %}
 {% for sponsor in site.data.sponsors %}
     {% assign tier_path = "sponsors/" | append: sponsor.tier | append: "/" %}
     {% assign logo_path = nil %}

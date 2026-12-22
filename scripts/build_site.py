@@ -11,7 +11,7 @@ from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 TIERS = ("Main Sponsor", "Gold", "Silver", "Bronze")
-IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".svg", ".webp"}
+IMAGE_SUFFIXES = {".avif", ".jpg", ".jpeg", ".png", ".svg", ".webp"}
 DEFAULT_SPONSORS = (
     {
         "name": "SimScale",
