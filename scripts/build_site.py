@@ -117,7 +117,11 @@ def build_site(output_dir, repo_root=ROOT):
     (output_dir / "index.html").write_text(index, encoding="utf-8")
 
     for filename in ("apet_in_development_sponsors.html", "CNAME"):
-        shutil.copy2(repo_root / filename, output_dir / filename)
+        source = repo_root / filename
+        if source.is_file():
+            shutil.copy2(source, output_dir / filename)
+        elif filename == "CNAME":
+            (output_dir / filename).unlink(missing_ok=True)
 
     sponsors_dir = repo_root / "sponsors"
     if sponsors_dir.is_dir():
