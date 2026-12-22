@@ -25,7 +25,7 @@
         "website": {{ sponsor.website | jsonify }},
         "tagline": {{ sponsor.tagline | jsonify }},
         "description": {{ sponsor.description | jsonify }},
-        "logo": {{ logo_path | jsonify }}
+        "logo": {{ logo_path | relative_url | jsonify }}
     }
     {% assign comma = true %}
 {% endfor %}
@@ -57,7 +57,7 @@
                         "website": {{ website | jsonify }},
                         "tagline": "",
                         "description": "",
-                        "logo": {{ file.path | replace: " ", "%20" | jsonify }}
+                        "logo": {{ file.path | replace: " ", "%20" | relative_url | jsonify }}
                     }
                     {% assign comma = true %}
                 {% endunless %}
