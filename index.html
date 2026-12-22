@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,9 +309,15 @@
         .hud-meta--left { justify-self: start; }
         .hud-meta--right { justify-self: end; }
 
+        .hud-contact-links {
+            justify-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         /* Dedicated Bottom-Center Floating Glassmorphic Instagram HUD Dock */
         .hud-ig-dock {
-            justify-self: center;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -851,6 +859,27 @@
             text-align: center;
         }
 
+        .sponsor-logo {
+            display: block;
+            width: min(100%, 240px);
+            max-height: 84px;
+            object-fit: contain;
+        }
+
+        .sponsor-tier-group + .sponsor-tier-group {
+            margin-top: 22px;
+        }
+
+        .sponsor-tier-heading {
+            margin-bottom: 12px;
+            color: var(--sky);
+            font-family: 'Geist Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
         .tier-card-gold .sponsor-mark-box {
             border-color: rgba(255, 158, 28, 0.32);
         }
@@ -1107,19 +1136,18 @@
             .hud-bottom-bar {
                 grid-template-columns: 1fr 1fr;
                 grid-template-areas:
-                    "ig ig"
+                    "contacts contacts"
                     "left right";
                 padding: 8px 12px;
                 gap: 6px;
             }
 
-            .hud-ig-dock {
-                grid-area: ig;
-                justify-self: center;
+            .hud-contact-links {
+                grid-area: contacts;
                 padding: 6px 14px;
-                font-size: 10px;
             }
 
+            .hud-ig-dock { font-size: 10px; }
             .hud-meta--left { grid-area: left; font-size: 10px; }
             .hud-meta--right { grid-area: right; font-size: 10px; }
 
@@ -1188,19 +1216,25 @@
             </div>
         </header>
 
-        <!-- Bottom HUD Bar with Dedicated Bottom-Center Instagram Dock -->
+        <!-- Bottom HUD Bar with Instagram and Email Contacts -->
         <footer class="hud-bottom-bar">
             <span class="hud-meta hud-meta--left" id="hud-page-index" aria-live="polite">[01/02]</span>
 
-            <a class="hud-ig-dock" href="https://www.instagram.com/apet_pt/" target="_blank" rel="noopener noreferrer" aria-label="Follow APET on Instagram (@apet_pt)">
-                <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-                    <rect x="2.5" y="2.5" width="19" height="19"></rect>
-                    <circle cx="12" cy="12" r="4.5"></circle>
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-                </svg>
-                <span>@APET_PT</span>
-                <span aria-hidden="true">&#8599;</span>
-            </a>
+            <div class="hud-contact-links">
+                <a class="hud-ig-dock" href="https://www.instagram.com/apet_pt/" target="_blank" rel="noopener noreferrer" aria-label="Follow APET on Instagram (@apet_pt)">
+                    <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <rect x="2.5" y="2.5" width="19" height="19"></rect>
+                        <circle cx="12" cy="12" r="4.5"></circle>
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span>@APET_PT</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a class="hud-ig-dock" href="mailto:apet@alunos.evora.pt" aria-label="Email APET at apet@alunos.evora.pt">
+                    <span>EMAIL APET</span>
+                    <span aria-hidden="true">&#8599;</span>
+                </a>
+            </div>
 
             <span class="hud-meta hud-meta--right" aria-hidden="true">38.5714°N &nbsp;7.9135°W</span>
         </footer>
@@ -1324,63 +1358,8 @@
                     </div>
                 </article>
 
-                <!-- 2026 Industry Sponsors (2-Column Responsive Bento Grid) -->
-                <div class="industry-grid">
-                    <!-- Gold Sponsor — SimScale -->
-                    <article class="bento-card industry-card tier-card-gold beam-orange" data-spotlight>
-                        <span class="corner-bracket tl" aria-hidden="true"></span>
-                        <span class="corner-bracket tr" aria-hidden="true"></span>
-                        <span class="corner-bracket bl" aria-hidden="true"></span>
-                        <span class="corner-bracket br" aria-hidden="true"></span>
-
-                        <!-- LOGO SWAP: Replace inner spans with official SimScale <img> -->
-                        <div class="sponsor-mark-box">
-                            <span class="sponsor-wordmark">SIMSCALE</span>
-                            <span class="sponsor-slot-note">GOLD SPONSOR // 2026</span>
-                        </div>
-
-                        <div class="industry-card-body">
-                            <div class="card-top-row">
-                                <span class="tier-badge tier-badge--orange">GOLD SPONSOR</span>
-                                <span class="tier-mono-tag">TIER // GOLD</span>
-                            </div>
-                            <h3 class="sponsor-heading">SimScale</h3>
-                            <p class="sponsor-sub">Cloud-Native Engineering Simulation</p>
-                            <p class="sponsor-copy">
-                                Empowering APET with cloud-native CFD and structural simulation to optimize wing aerodynamics, airframe stability, and flight performance.
-                            </p>
-                            <a class="sponsor-ext-link" href="https://www.simscale.com/" target="_blank" rel="noopener noreferrer">
-                                <span>VISIT SIMSCALE</span>
-                                <span aria-hidden="true">&#8599;</span>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- Silver Sponsor — SUNLU -->
-                    <article class="bento-card industry-card tier-card-silver beam-sky" data-spotlight>
-                        <!-- LOGO SWAP: Replace inner spans with official SUNLU <img> -->
-                        <div class="sponsor-mark-box">
-                            <span class="sponsor-wordmark sponsor-wordmark--sm">SUNLU</span>
-                            <span class="sponsor-slot-note">SILVER SPONSOR // 2026</span>
-                        </div>
-
-                        <div class="industry-card-body">
-                            <div class="card-top-row">
-                                <span class="tier-badge tier-badge--silver">SILVER SPONSOR</span>
-                                <span class="tier-mono-tag">TIER // SILVER</span>
-                            </div>
-                            <h3 class="sponsor-heading">SUNLU</h3>
-                            <p class="sponsor-sub">3D Printing Materials &amp; Additive Tech</p>
-                            <p class="sponsor-copy">
-                                Supporting APET's rapid prototyping workflow with high-precision 3D printing filaments and additive manufacturing solutions for UAV components.
-                            </p>
-                            <a class="sponsor-ext-link" href="https://www.sunlu.com/" target="_blank" rel="noopener noreferrer">
-                                <span>VISIT SUNLU</span>
-                                <span aria-hidden="true">&#8599;</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
+                <!-- Sponsor cards are rendered from tiered logo files at Pages build time. -->
+                <div id="sponsor-groups" aria-live="polite"></div>
 
                 <!-- Remaining Open Sponsorship Slots (3-Column Bento Grid) -->
                 <div class="slots-grid">
@@ -1556,16 +1535,148 @@
 
             setActivePage(getRouteFromHash(), false);
 
+            function renderSponsorCards(sponsors) {
+                const container = document.getElementById('sponsor-groups');
+                const tiers = ['Main Sponsor', 'Gold', 'Silver', 'Bronze'];
+                const fragment = document.createDocumentFragment();
+
+                tiers.forEach(function (tier) {
+                    const tierSponsors = sponsors.filter(function (sponsor) {
+                        return sponsor.tier === tier;
+                    });
+                    if (tierSponsors.length === 0) return;
+
+                    const section = document.createElement('section');
+                    section.className = 'sponsor-tier-group';
+                    const heading = document.createElement('h3');
+                    heading.className = 'sponsor-tier-heading';
+                    heading.textContent = tier;
+                    section.appendChild(heading);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'industry-grid';
+                    tierSponsors.forEach(function (sponsor) {
+                        const card = document.createElement('article');
+                        card.className = 'bento-card industry-card tier-card-' +
+                            tier.toLowerCase().replace(/\s+/g, '-');
+                        card.setAttribute('data-spotlight', '');
+
+                        const mark = document.createElement('div');
+                        mark.className = 'sponsor-mark-box';
+                        if (sponsor.logo) {
+                            const logo = document.createElement('img');
+                            logo.className = 'sponsor-logo';
+                            logo.src = sponsor.logo;
+                            logo.alt = sponsor.name + ' logo';
+                            logo.loading = 'lazy';
+                            mark.appendChild(logo);
+                        } else {
+                            const wordmark = document.createElement('span');
+                            wordmark.className = 'sponsor-wordmark';
+                            wordmark.textContent = sponsor.name;
+                            mark.appendChild(wordmark);
+                        }
+                        card.appendChild(mark);
+
+                        const body = document.createElement('div');
+                        body.className = 'industry-card-body';
+                        const topRow = document.createElement('div');
+                        topRow.className = 'card-top-row';
+
+                        const badge = document.createElement('span');
+                        badge.className = 'tier-badge tier-badge--sky';
+                        badge.textContent = tier.toUpperCase() + ' SPONSOR';
+                        const tag = document.createElement('span');
+                        tag.className = 'tier-mono-tag';
+                        tag.textContent = 'TIER // ' + tier.toUpperCase();
+                        topRow.append(badge, tag);
+                        body.appendChild(topRow);
+
+                        const name = document.createElement('h3');
+                        name.className = 'sponsor-heading';
+                        name.textContent = sponsor.name;
+                        body.appendChild(name);
+
+                        if (sponsor.tagline) {
+                            const tagline = document.createElement('p');
+                            tagline.className = 'sponsor-sub';
+                            tagline.textContent = sponsor.tagline;
+                            body.appendChild(tagline);
+                        }
+                        if (sponsor.description) {
+                            const description = document.createElement('p');
+                            description.className = 'sponsor-copy';
+                            description.textContent = sponsor.description;
+                            body.appendChild(description);
+                        }
+
+                        if (sponsor.website) {
+                            try {
+                                const website = new URL(sponsor.website);
+                                if (website.protocol !== 'https:' && website.protocol !== 'http:') {
+                                    throw new Error('Sponsor website must use HTTP or HTTPS.');
+                                }
+                                const link = document.createElement('a');
+                                link.className = 'sponsor-ext-link';
+                                link.href = website.href;
+                                link.target = '_blank';
+                                link.rel = 'noopener noreferrer';
+                                const label = document.createElement('span');
+                                label.textContent = 'VISIT ' + sponsor.name.toUpperCase();
+                                const arrow = document.createElement('span');
+                                arrow.textContent = '↗';
+                                arrow.setAttribute('aria-hidden', 'true');
+                                link.append(label, arrow);
+                                body.appendChild(link);
+                            } catch (error) {
+                                console.error('Invalid website for sponsor "' + sponsor.name + '":', error);
+                            }
+                        }
+
+                        card.appendChild(body);
+                        grid.appendChild(card);
+                        attachSpotlight(card);
+                    });
+                    section.appendChild(grid);
+                    fragment.appendChild(section);
+                });
+
+                container.replaceChildren(fragment);
+            }
+
+            fetch('./sponsors.json')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('Sponsor data request failed with status ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(function (sponsors) {
+                    if (!Array.isArray(sponsors)) {
+                        throw new Error('Sponsor data must be a JSON array.');
+                    }
+                    renderSponsorCards(sponsors);
+                })
+                .catch(function (error) {
+                    console.error('Could not load sponsor listings:', error);
+                    document.getElementById('sponsor-groups').textContent =
+                        'Sponsor listings are temporarily unavailable.';
+                });
+
             /* -------------------------------------------------------
                3. MOUSE-TRACKING RADIAL SPOTLIGHT ON BENTO CARDS
                ------------------------------------------------------- */
-            const spotlightCards = document.querySelectorAll('[data-spotlight]');
-            spotlightCards.forEach(function (card) {
+            function attachSpotlight(card) {
                 card.addEventListener('pointermove', function (e) {
                     const rect = card.getBoundingClientRect();
                     card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
                     card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
                 });
+            }
+
+            const spotlightCards = document.querySelectorAll('[data-spotlight]');
+            spotlightCards.forEach(function (card) {
+                attachSpotlight(card);
             });
 
             /* -------------------------------------------------------

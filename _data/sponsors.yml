@@ -1,0 +1,14 @@
+- name: SimScale
+  tier: Gold
+  website: https://www.simscale.com/
+  tagline: Cloud-Native Engineering Simulation
+  description: >-
+    Empowering APET with cloud-native CFD and structural simulation to optimize
+    wing aerodynamics, airframe stability, and flight performance.
+- name: SUNLU
+  tier: Silver
+  website: https://www.sunlu.com/
+  tagline: 3D Printing Materials & Additive Tech
+  description: >-
+    Supporting APET's rapid prototyping workflow with high-precision 3D printing
+    filaments and additive manufacturing solutions for UAV components.

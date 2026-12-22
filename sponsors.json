@@ -1,0 +1,68 @@
+---
+---
+[
+{% assign comma = false %}
+{% assign supported_extensions = ".jpg,.jpeg,.png,.svg,.webp" | split: "," %}
+{% for sponsor in site.data.sponsors %}
+    {% assign tier_path = "sponsors/" | append: sponsor.tier | append: "/" %}
+    {% assign logo_path = nil %}
+    {% for file in site.static_files %}
+        {% if file.path contains tier_path %}
+            {% assign file_extension = file.extname | downcase %}
+            {% if supported_extensions contains file_extension %}
+                {% assign file_stem = file.name | remove: file.extname %}
+                {% assign file_parts = file_stem | split: "--" %}
+                {% if file_parts[0] == sponsor.name %}
+                    {% assign logo_path = file.path | replace: " ", "%20" %}
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if comma %},{% endif %}
+    {
+        "name": {{ sponsor.name | jsonify }},
+        "tier": {{ sponsor.tier | jsonify }},
+        "website": {{ sponsor.website | jsonify }},
+        "tagline": {{ sponsor.tagline | jsonify }},
+        "description": {{ sponsor.description | jsonify }},
+        "logo": {{ logo_path | jsonify }}
+    }
+    {% assign comma = true %}
+{% endfor %}
+{% assign tiers = "Main Sponsor|Gold|Silver|Bronze" | split: "|" %}
+{% for tier in tiers %}
+    {% assign tier_path = "sponsors/" | append: tier | append: "/" %}
+    {% for file in site.static_files %}
+        {% if file.path contains tier_path %}
+            {% assign file_extension = file.extname | downcase %}
+            {% if supported_extensions contains file_extension %}
+                {% assign file_stem = file.name | remove: file.extname %}
+                {% assign file_parts = file_stem | split: "--" %}
+                {% assign sponsor_name = file_parts[0] %}
+                {% assign known_sponsor = false %}
+                {% for sponsor in site.data.sponsors %}
+                    {% if sponsor.tier == tier and sponsor.name == sponsor_name %}
+                        {% assign known_sponsor = true %}
+                    {% endif %}
+                {% endfor %}
+                {% unless known_sponsor %}
+                    {% assign website = nil %}
+                    {% if file_parts.size > 1 %}
+                        {% assign website = "https://" | append: file_parts[1] %}
+                    {% endif %}
+                    {% if comma %},{% endif %}
+                    {
+                        "name": {{ sponsor_name | jsonify }},
+                        "tier": {{ tier | jsonify }},
+                        "website": {{ website | jsonify }},
+                        "tagline": "",
+                        "description": "",
+                        "logo": {{ file.path | replace: " ", "%20" | jsonify }}
+                    }
+                    {% assign comma = true %}
+                {% endunless %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
+]
